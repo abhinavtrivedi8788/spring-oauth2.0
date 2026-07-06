@@ -51,8 +51,6 @@ public class UserDTO {
             return this;
         }
 
-
-
         public UserDTO build() {
             return new UserDTO(this);
         }
