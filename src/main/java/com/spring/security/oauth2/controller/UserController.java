@@ -24,11 +24,11 @@ public class UserController {
     @PostMapping
     public ResponseEntity<UserDTO> createUser(@RequestBody User user) {
         User userObj = userRepository.save(user);
-        UserDTO userDTO = new UserDTO();
-        userDTO.setUsername(userObj.getUsername());
-        userDTO.setEmail(userObj.getEmail());
-        userDTO.setPassword(userObj.getPassword());
-        return  new ResponseEntity<>(userDTO, HttpStatus.CREATED) ;
+        UserDTO builder = UserDTO.builder()
+                .username(userObj.getUsername())
+                .email(userObj.getEmail())
+                .build();
+        return  new ResponseEntity<>(builder, HttpStatus.CREATED) ;
     }
 }
 
